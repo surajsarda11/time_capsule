@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capsule Details</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .details-container {
+            width: 80%;
+            max-width: 600px;
+            background-color: #1f1f1f;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .details-container h2 {
+            text-align: center;
+        }
+
+        .details-container p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .back-btn, .download-btn {
+            display: block;
+            margin: 20px auto;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover, .download-btn:hover {
+            background-color: #1f7bb3;
+        }
+    </style>
+</head>
+<body>
+    <div class="details-container">
+        <h2>Capsule Details</h2>
+        <p><strong>Description:</strong> {{ description }}</p>
+        <p><strong>Unlock Date:</strong> {{ unlock_date }}</p>
+        <p><strong>Created By:</strong> {{ created_by }}</p>
+        {% if file_path %}
+        <a class="download-btn" href="/download_file/{{ capsule_id }}">Download File</a>
+        {% endif %}
+        <a class="back-btn" href="/view_public_capsules">← Back to Capsules</a>
+    </div>
+</body>
+</html>

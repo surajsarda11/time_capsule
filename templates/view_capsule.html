@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Capsule</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #121212, #1f1f1f, #2a2a2a);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px;
+            padding: 30px;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Capsule Heading */
+        .heading {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6f61, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Capsule Data Section */
+        .capsule-data {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #333;
+            background-color: #2b2b2b;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .capsule-data span {
+            color: #1e90ff;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        button {
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #006bb3;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-bottom: 20px;
+            display: inline-block;
+            background-color: #1e90ff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #006bb3;
+        }
+
+        /* File Download Section */
+        .file-download {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .file-download a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            background-color: #28a745;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .file-download a:hover {
+            background-color: #1d7a33;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Back Button -->
+        <a href="/dashboard" class="back-btn">&larr; Back to Dashboard</a>
+
+        <!-- Capsule Heading -->
+        <h1 class="heading">View Capsule</h1>
+
+        <!-- Capsule Information -->
+        <div class="capsule-data">
+            <p><span>Capsule Type:</span> {{ capsule['type'].capitalize() }}</p>
+            <p><span>Owner:</span> {{ capsule['owner'] }}</p>
+            <p><span>Unlock Date:</span> {{ capsule['unlock_date'] }}</p>
+            {% if capsule['type'] == 'private' %}
+            <p><span>Decrypted Content:</span> {{ decrypted_data }}</p>
+            {% else %}
+            <p><span>Public Content:</span> {{ decrypted_data }}</p>
+            {% endif %}
+        </div>
+
+        <!-- File Download (if available) -->
+        {% if capsule.get('file_path') %}
+        <div class="file-download">
+            <a href="{{ url_for('static', filename=capsule['file_path']) }}" download>Download Attached File</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

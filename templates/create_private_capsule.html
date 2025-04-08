@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Capsule</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: #1e90ff;
+            font-size: 16px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Slide-in animation */
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff6f61, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: slideIn 1s ease-out;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+            color: #d1d1d1;
+        }
+
+        input[type="text"], input[type="email"], input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: #e0e0e0;
+            border-radius: 6px;
+        }
+
+        .drag-file-box {
+            text-align: center;
+            border: 2px dashed #1e90ff;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #222;
+        }
+
+        .drag-area {
+            display: block;
+            color: #1e90ff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #fileUpload {
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #1e90ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #006bb3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Back button -->
+        <a href="/dashboard" class="back-button">&larr; Back</a>
+        
+        <form id="privateCapsuleForm" action="/create_private_capsule" method="POST" enctype="multipart/form-data">
+            <!-- Heading with slide-in animation -->
+            <h1 class="heading">Private Capsule</h1>
+
+            <!-- Recipient Name -->
+            <label for="recipientName">Recipient Name:</label>
+            <input type="text" id="recipientName" name="recipient_name" placeholder="Enter recipient's name" required>
+
+            <!-- Email ID -->
+            <label for="emailId">Email ID:</label>
+            <input type="email" id="emailId" name="recipient_email" placeholder="Enter recipient's email" required>
+
+            <!-- New Text Box below Email -->
+            <label for="additionalInfo">Additional Information:</label>
+            <input type="text" id="additionalInfo" name="additional_info" placeholder="Enter any additional info">
+
+            <!-- Drag File Box -->
+            <div class="drag-file-box" id="dragBox">
+                <label for="fileUpload" class="drag-area">
+                    <span>Drag and drop files here or click to upload</span>
+                    <input type="file" id="fileUpload" name="file" multiple required>
+                </label>
+            </div>
+            <div id="filePreview" class="file-preview">
+                <!-- Selected files will be displayed here -->
+            </div>
+        
+            <!-- Unlock Date -->
+            <label for="unlockDate">Unlock Date:</label>
+            <input type="date" id="unlockDate" name="unlock_date" required>
+
+            <!-- Create Button -->
+            <button type="submit">Create</button>
+        </form>
+    </div>
+
+    <script>
+        const dragBox = document.getElementById('dragBox');
+const fileInput = document.getElementById('fileUpload');
+const filePreview = document.getElementById('filePreview');
+
+// Handle file drag-and-drop
+dragBox.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dragBox.style.backgroundColor = '#333';
+});
+
+dragBox.addEventListener('dragleave', () => {
+    dragBox.style.backgroundColor = '#222';
+});
+
+dragBox.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dragBox.style.backgroundColor = '#222';
+    fileInput.files = event.dataTransfer.files;
+    displaySelectedFiles(fileInput.files);
+});
+
+// Handle file input change
+fileInput.addEventListener('change', () => {
+    displaySelectedFiles(fileInput.files);
+});
+
+// Display selected files
+function displaySelectedFiles(files) {
+    filePreview.innerHTML = ''; // Clear previous file list
+    for (const file of files) {
+        const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2); // Convert size to MB
+        const fileDetails = `<p>${file.name} (${fileSizeMB} MB)</p>`;
+        filePreview.innerHTML += fileDetails;
+    }
+}
+
+    </script>
+</body>
+</html>

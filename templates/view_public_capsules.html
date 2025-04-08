@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Capsules</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e90ff;
+        }
+
+        .capsule-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .capsule-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #2a2a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .capsule-item span {
+            color: #d1d1d1;
+        }
+
+        .capsule-item a {
+            text-decoration: none;
+            color: #1e90ff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .capsule-item a:hover {
+            color: #00bfff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Public Capsules</h1>
+        <ul class="capsule-list">
+            {% for capsule in capsules %}
+            <li class="capsule-item">
+                <span>Description: {{ capsule.data }}</span>
+                <a href="/view_public_capsule_data/{{ capsule._id }}">View Details</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
